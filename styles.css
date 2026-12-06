@@ -821,3 +821,43 @@ body .markdown-rendered pre > code.language-habit-compact {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.hormuz-avak-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  flex: 0 0 auto;
+}
+.hormuz-avak-wrap > input {
+  width: 100%;
+  padding-inline-end: 34px !important;
+}
+.hormuz-avak-wrap > .hormuz-avak-mic {
+  position: absolute;
+  inset-inline-end: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border: none;
+  background: transparent;
+}
+.hormuz-avak-wrap > .hormuz-avak-mic:hover {
+  background: var(--background-modifier-hover);
+}
+.hormuz-avak-wrap > .hormuz-avak-mic.is-recording {
+  background: #ef4444;
+  color: #fff;
+}
+.hormuz-habit-settings[dir="rtl"] .hormuz-avak-wrap > input {
+  direction: rtl;
+  text-align: right;
+  padding-left: 34px !important;
+  padding-right: 10px !important;
+}
+.hormuz-habit-settings[dir="rtl"] .hormuz-avak-wrap > .hormuz-avak-mic {
+  left: 5px;
+  right: auto;
+}

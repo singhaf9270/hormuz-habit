@@ -27,7 +27,25 @@ const DEFAULT_SETTINGS = {
 
 function uid() { return "h" + Math.random().toString(36).slice(2, 10); }
 function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
-
+function attachAvak(inputEl, lang = "fa", opts = {}) {
+  const avak = window.AvakAPI;
+  if (!avak || typeof avak.attachToInput !== "function" || !inputEl) return null;
+  let container = opts.buttonContainer;
+  if (!container && inputEl.parentElement) {
+    const wrap = (inputEl.ownerDocument || document).createElement("div");
+    wrap.className = "hormuz-avak-wrap";
+    inputEl.parentElement.insertBefore(wrap, inputEl);
+    wrap.appendChild(inputEl);
+    container = wrap;
+  }
+  return avak.attachToInput(inputEl, {
+    uiLanguage: lang === "en" ? "en" : "fa",
+    mode: opts.mode || "append",
+    buttonClass: "hormuz-avak-mic",
+    ...opts,
+    buttonContainer: container,
+  });
+}
 // ============================================================
 //  تبدیل تقویم شمسی
 // ============================================================
@@ -1250,6 +1268,7 @@ class HabitTrackerSettingTab extends PluginSettingTab {
         s[opts.key] = v.trim(); await this.plugin.saveSettings();
       });
       if (PathInputSuggest) new PathInputSuggest(this.app, t.inputEl, opts.kind, opts.kind === "file" ? ["md"] : null);
+      attachAvak(t.inputEl, s.language || "fa", { mode: "replace" });
     });
   }
 
@@ -1264,6 +1283,7 @@ class HabitTrackerSettingTab extends PluginSettingTab {
     const field = (label, key, val, isNum = false) => {
       const w = grid.createDiv({ cls: "habit-settings-field" }); w.createEl("label", { text: label });
       const inp = w.createEl("input", { type: isNum ? "number" : "text" }); inp.value = val == null ? "" : String(val);
+      if (!isNum && !key.endsWith("Emoji")) attachAvak(inp, this.plugin.settings.language || "fa");
       inp.addEventListener("change", async () => { if (isNum) { const n = key === "dailyGoal" ? parseFloat(inp.value) : parseInt(inp.value); if (!isNaN(n) && n > 0) habit[key] = n; } else habit[key] = inp.value; await this.plugin.saveSettings(); });
     };
     field(tx("نام نمایشی", "Display name"), "habitName", habit.habitName);
@@ -1373,3 +1393,4 @@ function renderCreatorSupport(container, language) {
 }
 
 module.exports = HabitTrackerPlugin;
+/* nosourcemap */
