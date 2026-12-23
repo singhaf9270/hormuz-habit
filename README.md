@@ -298,7 +298,7 @@ Habit records are stored in your Obsidian vault's Markdown files. Review the plu
 
 ## Links and Support
 
-- **Support the developer:** https://reymit.ir/singhaf9270
+- **Support the developer:** https://ble.ir/obsidiandonate/
 
 - **Repository:** https://github.com/singhaf9270/hormuz-habit
 - **Releases:** https://github.com/singhaf9270/hormuz-habit/releases
@@ -559,7 +559,7 @@ reading: true
 
 ## لینک‌ها و پشتیبانی
 
-- **حمایت از توسعه‌دهنده:** https://reymit.ir/singhaf9270
+- **حمایت از توسعه‌دهنده:** https://ble.ir/obsidiandonate/
 
 - **مخزن پروژه:** https://github.com/singhaf9270/hormuz-habit
 - **نسخه‌های منتشرشده:** https://github.com/singhaf9270/hormuz-habit/releases
